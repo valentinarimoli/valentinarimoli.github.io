@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Valentina | 15 anos</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #160b20;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 850px;
+    width: 100%;
+}
+
+.romantic {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#inicio {
+    background:
+        radial-gradient(circle at top, #8d4ca8 0%, #35143f 40%, #160b20 80%);
+    position: relative;
+    overflow: hidden;
+}
+
+#inicio::before {
+    content: "✦";
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    font-size: 30px;
+    opacity: .6;
+}
+
+#inicio::after {
+    content: "✧";
+    position: absolute;
+    bottom: 18%;
+    right: 15%;
+    font-size: 40px;
+    opacity: .5;
+}
+
+.small {
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: .8;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(70px, 16vw, 150px);
+    font-weight: 400;
+    line-height: .8;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin: 30px 0;
+}
+
+.date {
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 32px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 3px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: #35143f;
+}
+
+#convite {
+    background: #f8f2f7;
+    color: #321638;
+}
+
+#convite h2,
+#vestido h2,
+#informacoes h2,
+#rsvp h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+.ornament {
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+#vestido {
+    background:
+        linear-gradient(rgba(30,12,40,.9), rgba(30,12,40,.95)),
+        radial-gradient(circle at center, #a45dbb, #160b20);
+}
+
+#vestido p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 420px;
+    background: white;
+    border-radius: 18px;
+    margin: 30px auto 15px;
+    touch-action: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+}
+
+.tools {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.tool {
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,.4);
+    background: transparent;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.save {
+    background: #a85fc0;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+#contagem {
+    background: #f8f2f7;
+    color: #321638;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.number {
+    min-width: 100px;
+    padding: 20px 10px;
+    border: 1px solid #b789bf;
+    border-radius: 15px;
+}
+
+.number strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    font-weight: 500;
+}
+
+.number span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#informacoes {
+    background: #29102f;
+}
+
+.info {
+    margin: 25px 0;
+}
+
+.info strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.info span {
+    font-size: 13px;
+    opacity: .8;
+}
+
+#rsvp {
+    background:
+        radial-gradient(circle at center, #713d7f, #160b20 70%);
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #0e0713;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: .7;
+}
+
+@media(max-width:600px) {
+
+    #convite h2,
+    #vestido h2,
+    #informacoes h2,
+    #rsvp h2 {
+        font-size: 43px;
+    }
+
+    .text {
+        font-size: 22px;
+    }
+
+    canvas {
+        height: 350px;
+    }
+
+    .number {
+        min-width: 75px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section id="inicio">
+
+    <div class="container">
+
+        <div class="small">Uma noite para guardar para sempre</div>
+
+        <h1>Valentina</h1>
+
+        <div class="subtitle">
+            meus 15 anos
+        </div>
+
+        <div class="date">
+            01 · 11 · 2026
+        </div>
+
+        <a href="#convite" class="btn">
+            ENTRAR NO CONVITE
+        </a>
+
+    </div>
+
+</section>
+
+
+<section id="convite">
+
+    <div class="container">
+
+        <div class="ornament">✦ ✧ ✦</div>
+
+        <h2>Uma noite especial</h2>
+
+        <p class="text">
+            Existem momentos que merecem ser celebrados
+            e lembrados para sempre.
+            <br><br>
+            Por isso, quero você comigo para comemorar
+            uma das noites mais especiais da minha vida.
+        </p>
+
+        <div class="ornament">♡</div>
+
+        <p class="text">
+            Você está convidado para celebrar
+            comigo os meus 15 anos.
+        </p>
+
+        <a href="#vestido" class="btn" style="color:#321638;border-color:#321638;">
+            CONTINUAR
+        </a>
+
+    </div>
+
+</section>
+
+
+<section id="vestido">
+
+    <div class="container">
+
+        <div class="small">Uma brincadeira</div>
+
+        <h2>
+            Como você imagina<br>
+            o meu vestido?
+        </h2>
+
+        <p>
+            Desenhe o seu palpite para o meu vestido
+            de 15 anos e descubra como ele realmente será
+            no dia da festa! ✨
+        </p>
+
+        <canvas id="canvas"></canvas>
+
+        <div class="tools">
+
+            <button class="color" style="background:#9b59b6"
+            onclick="changeColor('#9b59b6')"></button>
+
+            <button class="color" style="background:#6c3483"
+            onclick="changeColor('#6c3483')"></button>
+
+            <button class="color" style="background:#d8a7df"
+            onclick="changeColor('#d8a7df')"></button>
+
+            <button class="color" style="background:#f3c6df"
+            onclick="changeColor('#f3c6df')"></button>
+
+            <button class="color" style="background:#ffffff"
+            onclick="changeColor('#ffffff')"></button>
+
+            <button class="color" style="background:#111111"
+            onclick="changeColor('#111111')"></button>
+
+            <button class="tool" onclick="erase()">
+                BORRACHA
+            </button>
+
+            <button class="tool" onclick="clearCanvas()">
+                LIMPAR
+            </button>
+
+            <button class="save" onclick="saveDrawing()">
+                SALVAR DESENHO
+            </button>
+
+        </div>
+
+        <br>
+
+        <a href="#contagem" class="btn">
+            CONTINUAR
+        </a>
+
+    </div>
+
+</section>
+
+
+<section id="contagem">
+
+    <div class="container">
+
+        <div class="small">A contagem começou</div>
+
+        <h2>Faltam...</h2>
+
+        <div class="countdown">
+
+            <div class="number">
+                <strong id="days">00</strong>
+                <span>DIAS</span>
+            </div>
+
+            <div class="number">
+                <strong id="hours">00</strong>
+                <span>HORAS</span>
+            </div>
+
+            <div class="number">
+                <strong id="minutes">00</strong>
+                <span>MINUTOS</span>
+            </div>
+
+            <div class="number">
+                <strong id="seconds">00</strong>
+                <span>SEGUNDOS</span>
+            </div>
+
+        </div>
+
+        <a href="#informacoes"
+           class="btn"
+           style="color:#321638;border-color:#321638;">
+            VER INFORMAÇÕES
+        </a>
+
+    </div>
+
+</section>
+
+
+<section id="informacoes">
+
+    <div class="container">
+
+        <div class="small">A noite</div>
+
+        <h2>Informações</h2>
+
+        <div class="info">
+            <strong>01 de novembro de 2026</strong>
+            <span>DATA</span>
+        </div>
+
+        <div class="info">
+            <strong>20:00</strong>
+            <span>HORÁRIO</span>
+        </div>
+
+        <div class="info">
+            <strong>Local da festa</strong>
+            <span>ENDEREÇO SERÁ COLOCADO AQUI</span>
+        </div>
+
+        <div class="info">
+            <strong>Traje Social</strong>
+            <span>DRESS CODE</span>
+        </div>
+
+        <a href="#rsvp" class="btn">
+            CONFIRMAR PRESENÇA
+        </a>
+
+    </div>
+
+</section>
+
+
+<section id="rsvp">
+
+    <div class="container">
+
+        <div class="ornament">✦</div>
+
+        <h2>
+            Sua presença<br>
+            é muito importante
+        </h2>
+
+        <p>
+            Espero você para tornar essa noite
+            ainda mais especial. 💜
+        </p>
+
+        <a
+            href="https://wa.me/"
+            class="btn"
+            target="_blank">
+            CONFIRMAR PRESENÇA
+        </a>
+
+        <div class="ornament">♡</div>
+
+        <p class="small">
+            Com carinho, Valentina
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+    VALENTINA · 15 ANOS · 2026
+</footer>
+
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = canvas.offsetWidth * ratio;
+    canvas.height = canvas.offsetHeight * ratio;
+
+    ctx.scale(ratio, ratio);
+
+    ctx.fillStyle = "white";
+    ctx.fillRect(
+        0,
+        0,
+        canvas.offsetWidth,
+        canvas.offsetHeight
+    );
+}
+
+resizeCanvas();
+
+let drawing = false;
+let color = "#9b59b6";
+let erasing = false;
+
+function position(e) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (e.touches) {
+        return {
+            x: e.touches[0].clientX - rect.left,
+            y: e.touches[0].clientY - rect.top
+        };
+    }
+
+    return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+    };
+}
+
+function startDrawing(e) {
+
+    e.preventDefault();
+
+    drawing = true;
+
+    const pos = position(e);
+
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+}
+
+function draw(e) {
+
+    if (!drawing) return;
+
+    e.preventDefault();
+
+    const pos = position(e);
+
+    ctx.lineWidth = erasing ? 25 : 5;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = erasing ? "white" : color;
+
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+}
+
+function stopDrawing() {
+
+    drawing = false;
+    ctx.closePath();
+
+}
+
+canvas.addEventListener("mousedown", startDrawing);
+canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseup", stopDrawing);
+canvas.addEventListener("mouseleave", stopDrawing);
+
+canvas.addEventListener("touchstart", startDrawing, {passive:false});
+canvas.addEventListener("touchmove", draw, {passive:false});
+canvas.addEventListener("touchend", stopDrawing);
+
+function changeColor(newColor) {
+
+    color = newColor;
+    erasing = false;
+
+}
+
+function erase() {
+
+    erasing = true;
+
+}
+
+function clearCanvas() {
+
+    ctx.fillStyle = "white";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.offsetWidth,
+        canvas.offsetHeight
+    );
+
+}
+
+function saveDrawing() {
+
+    const link = document.createElement("a");
+
+    link.download = "meu-palpite-vestido.png";
+
+    link.href = canvas.toDataURL();
+
+    link.click();
+
+}
+
+
+const target = new Date("November 1, 2026 20:00:00").getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+
+    const distance = target - now;
+
+    if (distance < 0) return;
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (distance / 1000) % 60
+    );
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
